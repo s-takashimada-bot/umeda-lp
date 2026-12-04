@@ -47,7 +47,7 @@
       var monthly = h * r;
       // 11/12 本人：「何か月で元が取れる」はやめて、年間でいくら分の時間を使っているかを見せる
       var yearly = monthly * 12;
-      var saved = yearly * 0.85; // 校舎長の実例：約85%減（common.mjs の caseTotal.rate と合わせる）
+      var saved = yearly * 0.88; // 校舎長の実例：約88%減（common.mjs の caseTotal.rate と合わせる）
       out('yearly').textContent = yen(yearly);
       out('saved').textContent = yen(saved);
     }
