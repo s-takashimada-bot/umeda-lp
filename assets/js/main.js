@@ -24,6 +24,24 @@
     if (el) track(el.getAttribute('data-track'), { where: el.getAttribute('data-where') || '' });
   });
 
+  // ---- 広告から来た人のLINE登録を媒体別に数える（12/5 本人。config.json の lineAd） ----
+  // URLが utm_medium=cpc で utm_source が google / x のときだけ、ページ内のLINEボタンの行き先を広告用の友だち追加経路にする。
+  // 同じタブでLP内を移動しても維持（sessionStorage）。ほかのパラメータで来たときは元に戻す。クリック計測（data-track）はそのまま
+  (function () {
+    var ad = SITE.lineAd, KEY = 'mc_line_ad', src = null;
+    if (!ad) return;
+    try {
+      var q = new URLSearchParams(location.search);
+      var m = q.get('utm_medium'), s = q.get('utm_source');
+      if (m === 'cpc' && s && ad[s]) { src = s; sessionStorage.setItem(KEY, s); }
+      else if (m || s) sessionStorage.removeItem(KEY);
+      else src = sessionStorage.getItem(KEY);
+    } catch (e) {}
+    if (!src || !ad[src]) return;
+    var links = document.querySelectorAll('a[href*="lin.ee/"], a[href*="line.me/"]');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('href', ad[src]);
+  })();
+
   // ---- 開校日のあとは「毎月開催中」の表示に切り替える（config.json の schedule） ----
   var sch = SITE.schedule;
   if (sch && sch.openEnd && sch.afterOpenLabel) {
