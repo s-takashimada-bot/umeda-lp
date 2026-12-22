@@ -18,6 +18,8 @@
         else window.fbq('trackCustom', name, params);
       }
     } catch (e) {}
+    // OpenAI広告（ChatGPT広告）：LINEボタンが押されたときだけ成果として送る（12/23）
+    try { if (window.oaiq && name === 'line_click') window.oaiq('measure', 'lead_created', { type: 'customer_action' }); } catch (e) {}
   }
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-track]');
