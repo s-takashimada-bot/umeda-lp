@@ -6,11 +6,17 @@
   // 比べる用：?sky=draw で、街並みを前の絵に戻して見る（標準は梅田の写真）
   try { if (/[?&]sky=draw/.test(location.search)) document.documentElement.setAttribute('data-sky', 'draw'); } catch (e) {}
 
+  // ---- 最初の画面の比べ（トップだけ。12/26）：どちらの版かは <head> のスクリプトが html の data-hv に入れる ----
+  var HV = document.documentElement.getAttribute('data-hv'); // 'a'（今の最初の画面）/ 'b'（案B）/ null（トップ以外）
+  var HV_TEST = document.documentElement.getAttribute('data-hv-test') === '1'; // ?v=a / ?v=b で開いた確認用のアクセス
+
   // ---- 計測（GA4・Metaピクセルが読み込まれているときだけ送る） ----
   function track(name, params) {
     params = params || {};
     params.page = SITE.page;
+    if (HV) { params.hero_variant = HV; if (HV_TEST) { params.lp_test = '1'; params.traffic_type = 'internal'; } }
     try { if (window.gtag) window.gtag('event', name, params); } catch (e) {}
+    if (HV_TEST) return; // 確認用のアクセスは、広告のタグ（Meta・OpenAI）には送らない
     try {
       if (window.fbq) {
         if (name === 'line_click') window.fbq('track', 'Lead', { content_name: SITE.page });
@@ -21,6 +27,29 @@
     // OpenAI広告（ChatGPT広告）：LINEボタンが押されたときだけ成果として送る（12/23）
     try { if (window.oaiq && name === 'line_click') window.oaiq('measure', 'lead_created', { type: 'customer_action' }); } catch (e) {}
   }
+  // 版ごとの訪問数：トップを開いたら hero_view を1回（同じタブの訪問中は1回。確認用は毎回）
+  if (HV) {
+    var sent = false;
+    try { sent = !HV_TEST && sessionStorage.getItem('mc_hero_view') === HV; if (!sent && !HV_TEST) sessionStorage.setItem('mc_hero_view', HV); } catch (e) {}
+    if (!sent) {
+      var hp = { page: SITE.page, hero_variant: HV };
+      if (HV_TEST) { hp.lp_test = '1'; hp.traffic_type = 'internal'; }
+      try { if (window.gtag) window.gtag('event', 'hero_view', hp); } catch (e) {}
+    }
+  }
+  // 案Bの動画：押したら読み込んで再生（自動再生・くり返しなし・音なし）
+  document.querySelectorAll('[data-hv-player]').forEach(function (box) {
+    var btn = box.querySelector('.hv-play');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var v = document.createElement('video');
+      v.src = box.getAttribute('data-src');
+      v.muted = true; v.playsInline = true; v.controls = true; v.autoplay = true; v.preload = 'auto';
+      v.setAttribute('aria-label', 'MIRAI CAMP 大阪梅田校の紹介動画（音声なし）');
+      btn.replaceWith(v);
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }, { once: true });
+  });
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-track]');
     if (el) track(el.getAttribute('data-track'), { where: el.getAttribute('data-where') || '' });
@@ -81,7 +110,7 @@
   });
 
   // ---- 本部LPの形の最初の画面：はじめは動画だけ → スクロールで動画が背景に（11/12 本人） ----
-  var hqHero = document.querySelector('[data-hq-hero]');
+  var hqHero = HV === 'b' ? null : document.querySelector('[data-hq-hero]'); // 案Bでは、スクロールで動画が背景になる動きは使わない
   if (hqHero) {
     var hv = hqHero.querySelector('video');
     var shade = hqHero.querySelector('[data-hq-shade]');

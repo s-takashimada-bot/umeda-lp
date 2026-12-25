@@ -808,3 +808,21 @@ sup { font-size: .55em; vertical-align: super; line-height: 0; }
 .gift-card-line { border-color: #06c755; background: linear-gradient(160deg, #effbf3, #fff); }
 .gift-card-line .gift-tag { background: #06c755; }
 .line-gift-note { font-weight: 700; color: #058a3d; }
+
+/* ---- 12/26 トップの最初の画面の比べ：A＝今 / B＝梅田の写真＋見出し＋ボタン、動画はすぐ下で押して再生 ---- */
+.hv-video { display: none; }
+[data-hv="b"] .hv-video { display: block; padding: 36px 0 12px; background: #fff; }
+[data-hv="b"] .hq-stage { display: none; }
+[data-hv="b"] .hq-hero { background: linear-gradient(180deg, rgba(5, 13, 36, .9) 0%, rgba(7, 21, 56, .8) 55%, rgba(7, 21, 56, .93) 100%), url("../img/umeda-photo.jpg") center 40% / cover no-repeat; }
+[data-hv="b"] .hero.hq-hero-body { padding: 40px 0 56px; }
+[data-hv="b"] .hq-hero .line-gift-note { color: #a9f5c4; }
+.hv-title { font-size: clamp(20px, 5.4vw, 28px); font-weight: 900; color: var(--navy); margin: 0 0 16px; }
+.hv-player { position: relative; max-width: 640px; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #050d24; box-shadow: var(--shadow-lg); aspect-ratio: 16 / 9; }
+.hv-player video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hv-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #050d24; cursor: pointer; display: block; }
+.hv-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hv-btn { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--line); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); transition: transform .15s; }
+.hv-btn svg { margin-left: 4px; }
+.hv-play:hover .hv-btn, .hv-play:focus-visible .hv-btn { transform: scale(1.08); }
+.hv-video .fine { margin-top: 10px; color: var(--muted); }
+@media (max-width: 899px) { [data-hv="b"] .hq-hero-body .hero-visual { display: none; } } /* スマホの案Bは、見本のとおりボタンのすぐ下に動画（実例の数字は下の「事例」にある） */
