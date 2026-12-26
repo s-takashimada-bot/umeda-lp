@@ -809,7 +809,7 @@ sup { font-size: .55em; vertical-align: super; line-height: 0; }
 .gift-card-line .gift-tag { background: #06c755; }
 .line-gift-note { font-weight: 700; color: #058a3d; }
 
-/* ---- 12/26 トップの最初の画面の比べ：A＝今 / B＝動画を背景に流す＋見出し＋ボタン、15秒動画はすぐ下で押して再生 ---- */
+/* ---- 12/26 最初の画面の比べ（全ページ）：A＝今 / B＝動画を背景に流す＋見出し＋ボタン、15秒動画はすぐ下で押して再生 ---- */
 .hv-video { display: none; }
 [data-hv="b"] .hv-video { display: block; padding: 36px 0 12px; background: #fff; }
 [data-hv="b"] .hq-stage { display: none; }
@@ -820,6 +820,18 @@ sup { font-size: .55em; vertical-align: super; line-height: 0; }
 [data-hv="b"] .hv-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 21, 56, .8) 0%, rgba(7, 21, 56, .68) 45%, rgba(7, 21, 56, .3) 100%); }
 @media (max-width: 899px) { [data-hv="b"] .hv-bg::after { background: linear-gradient(180deg, rgba(7, 21, 56, .6) 0%, rgba(7, 21, 56, .66) 100%); } }
 @media (max-width: 767px) and (orientation: portrait) { [data-hv="b"] .hv-bg { background-image: url("../video/hero-top-bg-tall-poster.jpg"); } }
+[data-hv="b"] .page-salon .hv-bg { background-image: url("../video/hero-salon-bg-poster.jpg"); }
+[data-hv="b"] .page-owner .hv-bg { background-image: url("../video/hero-owner-bg-poster.jpg"); }
+[data-hv="b"] .page-office .hv-bg { background-image: url("../video/hero-office-bg-poster.jpg"); }
+[data-hv="b"] .page-restaurant .hv-bg { background-image: url("../video/hero-restaurant-bg-poster.jpg"); }
+[data-hv="b"] .page-corporate .hv-bg { background-image: url("../video/hero-corporate-bg-poster.jpg"); }
+@media (max-width: 767px) and (orientation: portrait) {
+  [data-hv="b"] .page-salon .hv-bg { background-image: url("../video/hero-salon-bg-tall-poster.jpg"); }
+  [data-hv="b"] .page-owner .hv-bg { background-image: url("../video/hero-owner-bg-tall-poster.jpg"); }
+  [data-hv="b"] .page-office .hv-bg { background-image: url("../video/hero-office-bg-tall-poster.jpg"); }
+  [data-hv="b"] .page-restaurant .hv-bg { background-image: url("../video/hero-restaurant-bg-tall-poster.jpg"); }
+  [data-hv="b"] .page-corporate .hv-bg { background-image: url("../video/hero-corporate-bg-tall-poster.jpg"); }
+}
 [data-hv="b"] .hq-hero-body h1, [data-hv="b"] .hq-hero-body .sub, [data-hv="b"] .hq-hero-body .cta-note, [data-hv="b"] .hq-hero-body .text-link { text-shadow: 0 1px 10px rgba(5, 13, 36, .75), 0 0 2px rgba(5, 13, 36, .6); }
 [data-hv="b"] .hq-hero-body .sub, [data-hv="b"] .hq-hero-body .cta-note:not(.line-gift-note) { color: #fff; }
 [data-hv="b"] .hq-hero-body .kicker, [data-hv="b"] .hq-hero-body .badges li { background: rgba(7, 21, 56, .55); color: #fff; }

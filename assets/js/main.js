@@ -6,8 +6,8 @@
   // 比べる用：?sky=draw で、街並みを前の絵に戻して見る（標準は梅田の写真）
   try { if (/[?&]sky=draw/.test(location.search)) document.documentElement.setAttribute('data-sky', 'draw'); } catch (e) {}
 
-  // ---- 最初の画面の比べ（トップだけ。12/26）：どちらの版かは <head> のスクリプトが html の data-hv に入れる ----
-  var HV = document.documentElement.getAttribute('data-hv'); // 'a'（今の最初の画面）/ 'b'（案B）/ null（トップ以外）
+  // ---- 最初の画面の比べ（12/26。はじめはトップだけ、同じ日に全ページへ）：どちらの版かは <head> のスクリプトが html の data-hv に入れる ----
+  var HV = document.documentElement.getAttribute('data-hv'); // 'a'（今の最初の画面）/ 'b'（案B）/ null（比べの対象外のページ）
   var HV_TEST = document.documentElement.getAttribute('data-hv-test') === '1'; // ?v=a / ?v=b で開いた確認用のアクセス
 
   // ---- 計測（GA4・Metaピクセルが読み込まれているときだけ送る） ----
@@ -27,7 +27,7 @@
     // OpenAI広告（ChatGPT広告）：LINEボタンが押されたときだけ成果として送る（12/23）
     try { if (window.oaiq && name === 'line_click') window.oaiq('measure', 'lead_created', { type: 'customer_action' }); } catch (e) {}
   }
-  // 版ごとの訪問数：トップを開いたら hero_view を1回（同じタブの訪問中は1回。確認用は毎回）
+  // 版ごとの訪問数：最初に開いたページで hero_view を1回（同じタブの訪問中は1回。確認用は毎回）
   if (HV) {
     var sent = false;
     try { sent = !HV_TEST && sessionStorage.getItem('mc_hero_view') === HV; if (!sent && !HV_TEST) sessionStorage.setItem('mc_hero_view', HV); } catch (e) {}
