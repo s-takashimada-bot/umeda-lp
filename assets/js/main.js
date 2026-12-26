@@ -37,6 +37,21 @@
       try { if (window.gtag) window.gtag('event', 'hero_view', hp); } catch (e) {}
     }
   }
+  // 案Bの背景の動画：案Bの人にだけ読み込む。見えていない間は止める。動きを減らす設定の人には静止画のまま
+  var bg = HV === 'b' ? document.querySelector('[data-hv-bg]') : null;
+  if (bg && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var bgMQ = window.matchMedia('(max-width: 767px) and (orientation: portrait)');
+    var bgPlay = function () { var p = bg.play(); if (p && p.catch) p.catch(function () {}); };
+    var bgPick = function () {
+      var src = bg.getAttribute(bgMQ.matches ? 'data-tall' : 'data-wide');
+      if (bg.getAttribute('src') !== src) { bg.classList.remove('is-on'); bg.setAttribute('src', src); bgPlay(); }
+    };
+    bg.muted = true;
+    bg.addEventListener('playing', function () { bg.classList.add('is-on'); }); // 再生できてから見せる（省電力などで止められたら静止画）
+    bgPick();
+    if (bgMQ.addEventListener) bgMQ.addEventListener('change', bgPick);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) bgPlay(); else bg.pause(); }).observe(bg);
+  }
   // 案Bの動画：押したら読み込んで再生（自動再生・くり返しなし・音なし）
   document.querySelectorAll('[data-hv-player]').forEach(function (box) {
     var btn = box.querySelector('.hv-play');
